@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class MoveLeft : MonoBehaviour
 {
-    public float speed = 10f;
+    public float speed = 1f;
 
     private float leftBound = -15;
 
@@ -18,7 +18,7 @@ public class MoveLeft : MonoBehaviour
     {
         if (!playerController.gameOver)
         {
-            transform.Translate(Vector3.left * Time.deltaTime * speed);
+            transform.Translate(Vector3.left * PlayerController.gameSpeed * Time.deltaTime * speed);
         }
 
         if (transform.position.x < leftBound && gameObject.CompareTag("Obstacle"))
